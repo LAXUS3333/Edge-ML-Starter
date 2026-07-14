@@ -1,0 +1,47 @@
+# Everything the run depends on lives here. If you find yourself editing a .py
+# file to change a hyperparameter, add it to this file instead.
+
+run:
+  name: baseline
+  out_dir: runs
+  seed: 42
+  device: cuda        # cuda | cpu
+
+data:
+  root: data
+  train_dir: train
+  val_dir: val
+  test_dir: test
+  image_size: 224
+  batch_size: 32
+  num_workers: 2      # Kaggle gives you 2 usable cores. Higher just adds overhead.
+  # Set these from your own training split. Do not copy ImageNet numbers and
+  # then report them in your thesis as if you computed them.
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+model:
+  arch: mobilenet_v2  # mobilenet_v2 | mobilenet_v3_small | resnet18 | efficientnet_b0
+  num_classes: 6
+  pretrained: true
+  eca: false          # attach ECA attention after the feature extractor
+
+train:
+  epochs: 30
+  lr: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  amp: true
+  early_stop_patience: 8
+
+# Off by default. Turn it on only when you have a trained teacher checkpoint.
+distill:
+  enabled: false
+  teacher_arch: convnext_tiny
+  teacher_ckpt: runs/teacher/best.pt
+  temperature: 4.0
+  alpha: 0.5          # weight on the KD term; (1 - alpha) on hard-label CE
+
+export:
+  opset: 13           # 13 works with onnx2tf 1.25. 17 does not, silently.
+  tolerance: 0.0001   # max abs logit diff allowed between PyTorch and the export

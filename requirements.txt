@@ -1,0 +1,26 @@
+# Python 3.11. Not 3.12: onnx2tf and tensorflow 2.17 do not agree on 3.12 yet.
+#
+# The numpy pin is the whole reason this file exists. numpy 2.x breaks the
+# onnx2tf toolchain in ways whose error messages do not mention numpy. Leave it.
+numpy==1.26.4
+
+torch==2.4.1
+torchvision==0.19.1
+
+onnx==1.16.2
+onnxruntime==1.19.2
+onnxsim==0.4.36
+
+# TFLite conversion path. onnx2tf pulls these in but pip's resolver picks
+# incompatible versions if you let it, so they are pinned explicitly.
+tensorflow==2.17.0
+onnx2tf==1.25.7
+onnx_graphsurgeon==0.5.2
+sng4onnx==1.0.4
+ai-edge-litert==1.0.1
+
+pyyaml==6.0.2
+tqdm==4.66.5
+scikit-learn==1.5.2
+matplotlib==3.9.2
+pillow==10.4.0

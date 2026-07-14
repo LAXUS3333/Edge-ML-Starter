@@ -1,0 +1,5 @@
+# Raspberry Pi 5, Raspberry Pi OS Bookworm (64-bit), Python 3.11.
+# Do NOT install tensorflow here. You want the runtime, not the framework.
+numpy==1.26.4
+pillow==10.4.0
+ai-edge-litert==1.0.1
